@@ -1,0 +1,240 @@
+# WebSocket Events Documentation
+##### API Version: 1.0
+##### Data Format: All requests and responses use JSON format.
+
+## Server Initiated Events
+### 1. Notification Count Updated
+#### Event Type: unseen_notification_count
+#### Description: This event is triggered when the count of unseen notifications changes. If Client has Notification UI open in frontend, frontend should request for All notifs and Unread notifs based on which active UI view. 
+
+Request: N/A
+
+Response:
+```json
+{
+  "type": "updatedNotificationsCount",
+  "unseenNotificationsCount": 5,
+  "unreadNotificationsCount": 5,
+}
+```
+
+### 2. DND updated
+#### Event Type: dndUpdated
+#### Description: If dnd is enabled, server will broadcast this event to all active connection for that user
+
+Request: N/A
+
+Response:
+```json
+{
+  "type": "dndUpdated",
+  "dnd": false
+}
+```
+
+## Client Initiated Events
+### 1. Authentication And Subscription Confirmation
+To authenticate the WebSocket connection, the client must include a JWT token in the token parameter of the subscribe event. The JWT token should be obtained from the backend service that uses the Notification Service. The token should contain the user ID.
+#### Event Type: subscribe
+#### Description: This event is used to authenticate and establish the WebSocket connection.
+
+Request:
+```json
+{
+  "action": "subscribe",
+  "token": "<generated_jwt_token>"
+}
+```
+
+Response:
+```json
+{
+  "type": "subscriptionConfirmation",
+  "unseenNotificationsCount": 20,
+  "unreadNotificationCount": 15,
+  "dnd": false
+}
+```
+
+### 2. Get All Notifications
+#### Event Type: getAllNotifications
+#### Description: This event retrieves all notifications for the authenticated user with pagination.
+Request:
+```json
+{
+  "action": "getAllNotifications",
+  "page": 1,
+  "perPage": 10
+}
+```
+
+Response:
+```json
+{
+  "type": "allNotifications",
+  "data": [
+    {
+      "id": "1",
+      "type": "user_notification",
+      "attributes": {
+        "id": 1,
+        "is_read": false,
+        "is_seen": false,
+        "pinned": false,
+        "message": "Last comment on your post",
+        "redirection_url": "/posts/1",
+        "actioned_by": "John Doe",
+        "entity_id": "build_card_123",
+        "entity_name": "CarApp",
+        "entity_type": "Build Card",
+        "entity_subtype": "Natasha notes",
+        "subtype_icon": "/icons/comment.png"
+      }
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 1,
+    "totalCount": 1
+  }
+}
+```
+Pagination: The page parameter indicates the current page number. The perPage parameter specifies the number of notifications to retrieve per page. The response includes the currentPage, totalPages, and totalCount in the pagination object. If there are no more pages available, the data array will be empty.
+
+### 3. Get Unread Notifications
+#### Event Type: getUnreadNotifications
+#### Description: This event retrieves only the unread notifications for the authenticated user with pagination.
+Request:
+```json
+{
+  "action": "getUnreadNotifications",
+  "page": 1,
+  "perPage": 10
+}
+```
+
+Response:
+```json
+{
+  "type": "unreadNotifications",
+  "data": [
+    {
+      "id": "1",
+      "type": "user_notification",
+      "attributes": {
+        "id": 1,
+        "is_read": false,
+        "is_seen": false,
+        "pinned": false,
+        "message": "New comment on your post",
+        "redirection_url": "/posts/1",
+        "actioned_by": "Jane Smith",
+        "entity_id": "post_1",
+        "entity_name": "Post",
+        "entity_type": "post",
+        "entity_subtype": "comment",
+        "subtype_icon": "/icons/comment.png"
+      }
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 1,
+    "totalCount": 1
+  }
+}
+```
+Pagination: Same as the "Get All Notifications" event. Only difference being these values are for unRead notifs - currentPage, totalPages and totalCount, not including all type of notifs.
+
+### 4. Mark Notifications as Seen
+#### Event Type: markAsSeen
+#### Description: This event marks the specified notifications as seen.
+Request:
+```json
+{
+  "action": "markAsSeen",
+  "notificationIds": [1, 2]
+}
+```
+
+Response:
+```json
+{
+  "type": "unseenNotificationsCount",
+  "unseenNotificationsCount": 10
+}
+```
+Behavior: Marking a notification as seen does not automatically mark it as read. The response includes the updated count of unseen notifications.
+
+### 5. Mark Notifications as Read
+#### Event Type: markAsRead
+#### Description: This event marks the specified notifications as read.
+Request:
+```json
+{
+  "action": "markAsRead",
+  "notificationIds": [1, 2]
+}
+```
+
+Response:
+```json
+{
+  "type": "unreadNotificationCount",
+  "unreadNotificationCount": 10
+}
+```
+Behavior: Marking a notification as read automatically marks it as seen. The response includes the updated count of unread notifications.
+
+### 6. Mark All Notifications as Read
+#### Event Type: markAllAsRead
+#### Description: This event marks all notifications as read for the authenticated user.
+Request:
+```json
+{
+  "action": "markAllAsRead"
+}
+```
+
+Response:
+```json
+{
+  "type": "unreadNotificationCount",
+  "unreadNotificationCount": 0
+}
+```
+
+### 7. Update Do Not Disturb (DND) Mode
+#### Event Type: UpdateDnd
+#### Description: This event updates the DND mode status for the authenticated user.
+Request:
+```json
+{
+  "action": "UpdateDnd",
+  "dnd": true
+}
+```
+
+Response:
+```json
+{
+  "type": "dndUpdated",
+  "dndEnabled": true
+}
+```
+Behavior: The DND status is maintained on the server side.
+When DND mode is enabled. But frontend should maintain dnd value for active browser window and mute notifications.
+
+### 8. Error Handling
+In case of an error, the server will respond with an error event.
+Error Response:
+```json
+{
+  "type": "error",
+  "code": "ERR_INVALID_REQUEST",
+  "message": "Invalid request payload"
+}
+```
+
+The code field contains a unique error code identifying the type of error. The message field provides a human-readable description of the error.
+

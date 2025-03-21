@@ -1,0 +1,37 @@
+@startuml
+!theme cerulean
+
+skinparam rectangle {
+    BackgroundColor White
+    BorderColor Black
+}
+skinparam roundcorner 20
+skinparam node {
+    BackgroundColor LightGrey
+    BorderColor Black
+}
+skinparam rectangle {
+    BackgroundColor White
+    BorderColor Black
+}
+
+node "Notification Service" as ns {
+    rectangle "Create Notifications" as cno
+    rectangle "Create Notification\nTemplate" as cnt
+    rectangle "WebSocket\nServer" as wss
+}
+
+rectangle "Microservice 1" as ms1
+queue "AWS SQS" as aws_sqs
+rectangle "Microservice 2" as ms2
+rectangle "Front-end 1" as fe1
+rectangle "Front-end 2" as fe2
+
+ms1 --> cnt : Create notification template
+ms1 --> aws_sqs : Send SQS event
+ms2 --> cnt : Create notification template
+ms2 --> aws_sqs : Send SQS event
+aws_sqs --> cno : Receive SQS event
+wss --> fe1 : Establish WebSocket\nReceive notifications\nUpdate read/unread status
+wss --> fe2 : Establish WebSocket\nReceive notifications\nUpdate read/unread status
+@enduml

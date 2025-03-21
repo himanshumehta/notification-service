@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Notification Service System Design
+Person(user, "Origin Microservice User", "End user interacting with the system")
+System_Ext(microservice_be, "Origin Microservice Backend", "Sends notification events and manages templates")
+System_Ext(microservice_fe, "Origin Microservice Frontend", "Displays notifications to the user")
+System_Boundary(notification_service, "NotifyNexus - Notification Service") {
+Container(api, "API", "Ruby on Rails", "Handles HTTP requests for managing notification templates")
+Container(event_consumer, "Event Consumer", "Ruby", "Consumes notification events from SQS")
+Container(websocket_server, "WebSocket Server", "AnyCable", "Handles WebSocket connections and broadcasts notifications")
+ContainerDb(database, "Database", "PostgreSQL", "Stores notification data")
+Container(redis, "Redis", "Redis", "Stores user connection data")
+}
+Rel(microservice_be, api, "Creates notification templates via HTTP", "JSON/HTTPS")
+Rel(microservice_be, event_consumer, "Sends notification events", "SQS")
+Rel(microservice_fe, websocket_server, "Establishes WebSocket connection", "WebSocket")
+Rel(websocket_server, microservice_fe, "Sends notifications", "WebSocket")
+Rel(microservice_fe, microservice_be, "Obtains JWT token", "HTTPS")
+Rel(api, database, "Reads from and writes to", "SQL")
+Rel(event_consumer, database, "Writes notification data", "SQL")
+Rel(websocket_server, redis, "Reads user connection data", "Redis protocol")
+Rel(websocket_server, database, "Reads notification data", "SQL")
+Rel(user, microservice_fe, "Interacts with", "HTTP")
+@enduml

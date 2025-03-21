@@ -1,0 +1,17 @@
+test:
+  adapter: test
+  
+development:
+  adapter: async
+  allowed_request_origins:
+    - "http://localhost:3000"
+
+staging:
+  adapter: redis
+  url: <%= ENV['REDIS_URL'] %>
+  channel_prefix: notify_nexus_staging
+
+production:
+  adapter: redis
+  url: <%= ENV['REDIS_URL'] %>
+  channel_prefix: notify_nexus_production

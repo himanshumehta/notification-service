@@ -1,0 +1,334 @@
+FORMAT: 1A
+# API Documentation
+
+# Group Notification Templates
+
+Retrieve a notification template by ID.
+
+## Get Notification Template [/v1/notification_templates/{id}]
+
+### Get Notification Template [GET]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
++ Response 200 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Not Found (application/json)
+
+    + Headers
+
+
+
++ Response 404 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
+## Update Notification Template [/v1/notification_templates/{id}]
+
++ Attributes (object)
+  + params (required, object) -
+
+### Update Notification Template [PATCH]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "notification_template": {
+                "name": "Updated Name",
+                "entity_type": "type",
+                "entity_subtype": "subtype",
+                "trigger": "trigger"
+              }
+            }
+
++ Response 200 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Validation Errors (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "notification_template": {
+                "name": "",
+                "entity_type": "type",
+                "entity_subtype": "subtype",
+                "trigger": "trigger"
+              }
+            }
+
++ Response 422 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
+## Create Notification Template [/v1/notification_templates]
+
++ Attributes (object)
+  + params (required, object) -
+
+### Create Notification Template [POST]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "notification_template": {
+                "name": "necessitatibus",
+                "entity_type": "BuildCard",
+                "entity_subtype": "Journey Notes",
+                "trigger": "nobis",
+                "message_template": "Nulla nihil minus suscipit natus. Sint vitae aliquid natus quisquam architecto. Dolores veniam error placeat maiores sed vero omnis quia. Accusantium ipsa id aliquid cumque et.",
+                "source_service": "ducimus",
+                "created_by": "Valerie Muller",
+                "subject": "Omnis a aperiam autem distinctio.",
+                "priority": 1,
+                "subtype_icon_id": null
+              }
+            }
+
++ Response 201 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Validation Errors (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "notification_template": {
+                "name": "",
+                "entity_type": "Squad",
+                "entity_subtype": "Meeting",
+                "trigger": "quisquam",
+                "message_template": "Exercitationem tenetur maiores eum tempora. Tenetur placeat illo reprehenderit dolor. Nesciunt nemo cumque voluptatum corporis magnam incidunt laudantium quam. Nobis quos voluptates reprehenderit necessitatibus dolor laborum perferendis odio. Eum accusamus magni quae ipsam corrupti temporibus laboriosam.",
+                "source_service": "totam",
+                "created_by": "Enola Hermiston",
+                "subject": "Quis vel est dolorum exercitationem.",
+                "priority": 2,
+                "subtype_icon_id": null
+              }
+            }
+
++ Response 422 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
+# Group Subtype Icons
+
+Retrieve a subtype icon by ID.
+
+## Get Subtype Icon [/v1/subtype_icons/{id}]
+
+### Get Subtype Icon [GET]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
++ Response 200 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Not Found (application/json)
+
+    + Headers
+
+
+
++ Response 404 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
+## Update Subtype Icon [/v1/subtype_icons/{id}]
+
++ Attributes (object)
+  + params (required, object) -
+
+### Update Subtype Icon [PATCH]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "subtype_icon": {
+                "subtype": "updated_subtype",
+                "icon_url": "updated_url"
+              }
+            }
+
++ Response 200 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Validation Errors (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "subtype_icon": {
+                "subtype": "",
+                "icon_url": "updated_url"
+              }
+            }
+
++ Response 422 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
+## Create Subtype Icon [/v1/subtype_icons]
+
++ Attributes (object)
+  + params (required, object) -
+
+### Create Subtype Icon [POST]
+
++ Request A. Success (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "subtype_icon": {
+                "subtype": "consectetur",
+                "icon_url": "http://mckenzie.us",
+                "description": "Porro numquam praesentium inventore quod sed necessitatibus error.",
+                "notification_template_id": 8
+              }
+            }
+
++ Response 201 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null
+
++ Request B. Validation Errors (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            {
+              "subtype_icon": {
+                "subtype": "",
+                "icon_url": "http://thompson.ca",
+                "description": "Facere provident minus eos illo nam.",
+                "notification_template_id": 9
+              }
+            }
+
++ Response 422 (application/json)
+
+    + Headers
+
+
+
+    + Body
+
+            null

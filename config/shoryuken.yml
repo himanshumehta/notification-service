@@ -1,0 +1,24 @@
+# aws:
+#   access_key_id: test
+#   secret_access_key: test
+#   region: us-east-1
+#   sqs_endpoint: http://host.docker.internal:4566
+#   receive_message:
+#     attribute_names:
+#       - All
+#     message_attribute_names:
+#       - All
+#     wait_time_seconds: 20
+#     max_number_of_messages: 10
+# concurrency: 25
+# delay: 0
+# queues:
+#   - notification_events_queue
+# options:
+#   verbose: false
+#   logfile: /log/shoryuken.log
+#   logger:
+#     level: ERROR
+concurrency: <%= ENV.fetch('RAILS_MAX_THREADS') { 25 }.to_i %>
+queues:
+  - <%= ENV['SQS_CONSUMER_QUEUE'] %>

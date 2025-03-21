@@ -1,0 +1,46 @@
+# EditorConfig helps developers define and maintain consistent coding styles
+# across editors and IDEs.
+
+# For more information about the EditorConfig project, please visit
+# https://editorconfig.org/
+
+# Top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+end_of_line = lf
+insert_final_newline = true
+
+# Set default charset
+charset = utf-8
+
+# 4 space indentation
+[*.rb]
+indent_style = tab
+indent_size = 2
+
+# Indentation for Markdown files
+[*.md]
+indent_style = space
+indent_size = 2
+
+# Indentation for Makefile
+[makefile]
+indent_style = tab
+indent_size = 2
+
+# Matches the exact files or directories specified
+# Example for a specific file:
+[Gemfile]
+indent_style = space
+indent_size = 2
+
+# Ignore EditorConfig files within the project
+[.editorconfig]
+indent_style = space
+indent_size = 2
+
+[db/schema.rb]
+indent_style = unset
+indent_size = unset
