@@ -28,7 +28,7 @@ gem "tzinfo-data", "~> 1.2024", ">= 1.2024.1"
 
 group :development, :test do
   gem "dotenv", "3.1.1"
-  gem "factory_bot_rails", "6.4.3"
+  gem "factory_bot_rails"
   gem "ffaker", "2.23.0"
   gem "parallel_tests"
   gem "pry-byebug", "3.10.1"
